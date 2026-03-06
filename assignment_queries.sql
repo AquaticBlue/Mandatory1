@@ -155,3 +155,63 @@ USE tech_company;
     GROUP BY employee_number;
 
 -- 9. Subquery time! Select the name and salary of employees whose salary is above average: WHERE salary > (SELECT AVG(salary) FROM employees).
+
+    SELECT employee_name, salary
+    FROM employees
+    WHERE salary > (SELECT AVG(salary) FROM employees);
+
+-- ===========================================================================
+-- JOIN Assignments
+
+-- 1. Create an INNER JOIN between employees and departments to get the department name for each employee. Show all columns.
+-- INNER JOIN is used to combine tables. Only uses those results where the data
+    -- is matching. The foreign key in this case, meaning the data category that
+    -- is unique but a common denominator for both tables, is the employee_number.
+    -- Therefor when an employee_number is equal null, that employee will not be
+    -- on the new combined table.
+
+    SELECT *
+    FROM employees
+    INNER JOIN departments
+    ON employees.department_number = departments.department_number;
+
+-- 2. Continue from the last task. Show two columns. The employee_name and their corresponding department_name. Oh, and can you sort them alphabetically (A-Z)?
+
+    SELECT employee_name, department_name
+    FROM employees
+    INNER JOIN departments
+    ON employees.department_number = departments.department_number
+    ORDER BY employee_name;
+
+-- 3. Now is the time to make a LEFT JOIN. Let's look at employee_name and department_name only. There is one more person this time who didn't show in the previous query. Who is it and why?
+-- A JOIN LEFT keeps everything from the so-called left table, and adds what is queried from the right.
+
+    SELECT employee_name, department_name
+    FROM employees
+    LEFT JOIN departments
+    ON employees.department_number = departments.department_number
+    ORDER BY employee_name;
+
+    -- KING is now on the table, because an INNER JOIN only uses those that match,
+    -- and since KING did not have an employee_number, it was not used. LEFT JOIN
+    -- keeps everything from the left table, in which KING is in, so he is applied.
+
+-- 4. Consider this query:
+-- One department is missing. Which one and why? (Look in the database).
+-- JOIN and INNER JOIN are the same
+
+    SELECT departments.department_name, COUNT(employees.employee_number)
+    FROM employees
+    JOIN departments
+    ON departments.department_number = employees.department_number
+    GROUP BY department_name;
+
+    -- The department that is missing is OPERATIONS, since there are no employees
+    -- under that department and it is an INNER JOIN, it means that there are
+    -- no common elements for that department between the two tables.
+
+
+
+
+
+
